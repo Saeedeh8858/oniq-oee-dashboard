@@ -1,0 +1,265 @@
+.pareto-chart {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.pareto-chart h3 {
+  margin: 0 0 20px 0;
+  color: #1f2937;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.no-data {
+  text-align: center;
+  color: #6b7280;
+  padding: 40px 20px;
+  font-style: italic;
+}
+
+.chart-container {
+  position: relative;
+  height: 300px;
+  display: flex;
+  align-items: flex-end;
+  margin: 20px 0;
+  padding: 0 60px 40px 40px;
+  background: linear-gradient(to top, #f9fafb 0%, #f9fafb 1px, transparent 1px);
+  background-size: 100% 20%;
+}
+
+.chart-bars {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 8px;
+  height: 100%;
+  position: relative;
+}
+
+.bar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  max-width: 80px;
+  height: 100%;
+}
+
+.bar-wrapper {
+  position: relative;
+  width: 100%;
+  height: 80%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.pareto-bar {
+  width: 100%;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border-radius: 4px 4px 0 0;
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8px;
+  min-height: 20px;
+}
+
+.pareto-bar:hover {
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+}
+
+.bar-value {
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.cumulative-line-point {
+  position: absolute;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  background: #3b82f6;
+  border: 2px solid white;
+  border-radius: 50%;
+  transform: translateY(50%);
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+}
+
+.cumulative-line-point:hover {
+  background: #1d4ed8;
+  transform: translateY(50%) scale(1.2);
+}
+
+.bar-label {
+  margin-top: 12px;
+  text-align: center;
+  width: 100%;
+}
+
+.category-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 2px;
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+.category-percentage {
+  font-size: 10px;
+  color: #ef4444;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.event-count {
+  font-size: 9px;
+  color: #6b7280;
+}
+
+/* Y-axis */
+.y-axis {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 40px;
+  width: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.y-axis-label {
+  font-size: 10px;
+  color: #6b7280;
+  text-align: right;
+  padding-right: 8px;
+}
+
+.y-top {
+  align-self: flex-start;
+}
+
+.y-bottom {
+  align-self: flex-end;
+}
+
+/* Cumulative percentage axis */
+.cumulative-axis {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 40px;
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cumulative-label {
+  font-size: 10px;
+  color: #3b82f6;
+  font-weight: 600;
+  padding-left: 8px;
+}
+
+.cumulative-100 {
+  align-self: flex-start;
+}
+
+.cumulative-0 {
+  align-self: flex-end;
+}
+
+/* Pareto Insights */
+.pareto-insight {
+  margin-top: 20px;
+  padding: 16px;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-radius: 8px;
+  border-left: 4px solid #3b82f6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.insight-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.insight-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e40af;
+  min-width: 80px;
+}
+
+.insight-value {
+  font-size: 12px;
+  color: #374151;
+  flex: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .chart-container {
+    padding: 0 40px 30px 30px;
+    height: 250px;
+  }
+  
+  .pareto-chart {
+    padding: 16px;
+  }
+  
+  .bar-container {
+    max-width: 60px;
+  }
+  
+  .category-name {
+    font-size: 10px;
+  }
+  
+  .insight-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .insight-label {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-container {
+    padding: 0 30px 25px 25px;
+    height: 200px;
+  }
+  
+  .bar-container {
+    max-width: 50px;
+  }
+  
+  .category-name {
+    font-size: 9px;
+  }
+  
+  .bar-value {
+    font-size: 10px;
+  }
+}

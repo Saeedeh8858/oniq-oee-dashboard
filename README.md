@@ -1,70 +1,165 @@
-# Getting Started with Create React App
+# Production Line OEE Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React/TypeScript dashboard application that visualizes Overall Equipment Effectiveness (OEE) metrics for manufacturing production lines. Built as part of the ONIQ Frontend Coding Challenge.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+### Core Features (Implemented)
+- **OEE Calculations**: Accurate calculation of Availability, Performance, Quality, and overall OEE according to Lean Manufacturing standards
+- **Color-coded OEE Display**: 
+  - 🟢 Green: ≥ 85% (World-Class)
+  - 🟡 Yellow: 65-85% (Acceptable)  
+  - 🔴 Red: < 65% (Needs Attention)
+- **Component Breakdown**: Visual display of all three OEE factors as percentages
+- **Period Comparison**: Shows delta vs. previous period with trend indicators (↗️↘️→)
+- **Top 3 Downtime Analysis**: Displays the biggest downtime reasons with duration and percentage
+- **Shift Filtering**: Toggle between individual shift views and full day overview
+- **Production Summary**: Comprehensive daily production statistics
 
-### `npm start`
+### Technical Implementation
+- **React 19** with functional components and hooks
+- **TypeScript** with strict type checking
+- **Responsive Design** that works on desktop and mobile
+- **Real-time Data Loading** from JSON API endpoint
+- **Error Handling** for data loading and edge cases
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 📊 OEE Calculation Methodology
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The dashboard implements standard Lean Manufacturing OEE formulas:
 
-### `npm test`
+```
+OEE = Availability × Performance × Quality
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Where:
+- Availability = (Planned Production Time - Downtime) / Planned Production Time
+- Performance = (Actual Quantity × Target Cycle Time) / Available Time  
+- Quality = Good Quantity / Actual Quantity
+```
 
-### `npm run build`
+## 🛠 Setup Instructions
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Prerequisites
+- Node.js (v16 or higher)
+- npm or yarn
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. **Clone the repository** (or extract ZIP file)
+```bash
+git clone <repository-url>
+cd oniq
+```
 
-### `npm run eject`
+2. **Install dependencies**
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+3. **Start the development server**
+```bash
+npm start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. **Open your browser**
+   - Navigate to [http://localhost:3000](http://localhost:3000)
+   - The dashboard should load automatically
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Production Build
+```bash
+npm run build
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 📁 Project Structure
 
-## Learn More
+```
+src/
+├── components/
+│   ├── OEEDashboard.tsx    # Main dashboard component
+│   └── OEEDashboard.css    # Dashboard styles
+├── types/
+│   └── production.ts       # TypeScript type definitions
+├── utils/
+│   └── oeeCalculations.ts  # OEE calculation utilities
+├── App.tsx                 # Main app component
+└── index.tsx              # React app entry point
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+public/
+└── api/
+    └── production-data.json # Sample production data
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🏗 Architecture Decisions
 
-### Code Splitting
+### Component Design
+- **Single Page Application**: Focused dashboard view for quick insights
+- **Functional Components**: Using React hooks for state management
+- **Separation of Concerns**: Business logic separated into utility functions
+- **Type Safety**: Comprehensive TypeScript interfaces for all data structures
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Data Structure
+- **Centralized Data Model**: Single JSON endpoint containing all required data
+- **Normalized Structure**: Separate entities for shifts, downtime events, and metadata
+- **Flexible Design**: Easy to extend with additional metrics or time periods
 
-### Analyzing the Bundle Size
+### Styling Approach
+- **CSS Grid Layout**: Responsive grid system for optimal space utilization
+- **CSS Custom Properties**: Consistent color scheme and spacing
+- **Mobile-First Design**: Responsive breakpoints for all screen sizes
+- **Accessibility**: High contrast colors and semantic HTML structure
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Performance Considerations
+- **Local Data**: JSON file served statically for fast loading
+- **Efficient Calculations**: Memoized calculations to prevent unnecessary recalculation
+- **Lightweight Dependencies**: Minimal external libraries to reduce bundle size
 
-### Making a Progressive Web App
+## 🔍 Data Analysis & Recommendations
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Based on the current production data, here are the **3 biggest problems** with this production line:
 
-### Advanced Configuration
+### 1. **Machine Reliability Issues** 🚨
+- **Problem**: Machine failures account for 225 minutes of unplanned downtime (2 major incidents)
+- **Impact**: Directly reduces Availability component of OEE
+- **Recommendation**: Implement predictive maintenance program with sensor monitoring for hydraulics and conveyor systems
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### 2. **Night Shift Performance Gap** 📉
+- **Problem**: Night shift consistently underperforms with lower actual quantity (512 vs 582/612 for other shifts)
+- **Impact**: Significantly drags down overall daily OEE performance
+- **Recommendation**: Investigate staffing levels, training needs, and equipment condition during night hours
 
-### Deployment
+### 3. **Material Supply Chain Disruptions** 📦
+- **Problem**: Material shortages causing multiple unplanned stops across shifts
+- **Impact**: Creates cascading delays and quality issues
+- **Recommendation**: Implement just-in-time inventory management with better supplier communication and buffer stock strategies
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Overall OEE Performance
+- **Current OEE**: ~68% (Acceptable range but below world-class)
+- **Target**: 85%+ for world-class performance
+- **Immediate Focus**: Address availability losses through better maintenance and material planning
 
-### `npm run build` fails to minify
+## 🤝 Assumptions Made
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. **Cycle Time**: Target cycle time of 45 seconds per part is consistent across all shifts
+2. **Planned Downtime**: Maintenance and tool changes are necessary and factored into availability calculations  
+3. **Data Accuracy**: Production counts and timestamps are accurate and represent actual production
+4. **Shift Boundaries**: 8-hour shifts with no overlap or gap time between shifts
+5. **Quality Metrics**: Defect quantity represents all rejected parts requiring rework or scrap
+
+## 🔧 Available Scripts
+
+- `npm start` - Start development server
+- `npm run build` - Create production build
+
+
+## 📈 Future Enhancements
+
+### Potential Extended Features
+- **Historical Trend Charts**: Multi-day/week OEE trending
+- **Pareto Analysis Visualization**: Interactive charts for downtime categories  
+- **Export Functionality**: CSV/JSON download of calculations
+- **Real-time Data Integration**: Live data feeds from manufacturing systems
+- **Alert System**: Notifications when OEE drops below thresholds
+- **Shift Comparison Tools**: Side-by-side shift performance analysis
+
+---
+
+Built with ❤️ for ONIQ - Production Excellence Software
